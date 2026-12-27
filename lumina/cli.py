@@ -146,7 +146,7 @@ def start(
     restoreformer_device: Device = Option(Device.cpu),
     modelscope_token: Optional[str] = Option(
         None,
-        help="ModelScope (魔搭) access token for modelscope/* cloud models. Also read from MODELSCOPE_TOKEN.",
+        help="ModelScope access token for modelscope/* cloud models. Also read from MODELSCOPE_TOKEN.",
     ),
     local_api_base: Optional[str] = Option(
         None,
