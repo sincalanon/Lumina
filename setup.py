@@ -2,7 +2,7 @@ import setuptools
 from pathlib import Path
 
 package_files = Path("lumina/web_app").glob("**/*")
-package_files = [str(it).replace("lumina/", "") for it in package_files]
+package_files = [it.relative_to("lumina").as_posix() for it in package_files]
 package_files += ["model/anytext/ocr_recog/ppocr_keys_v1.txt"]
 package_files += ["model/anytext/anytext_sd15.yaml"]
 package_files += ["model/original_sd_configs/sd_xl_base.yaml"]
