@@ -26,6 +26,7 @@ class ModelType(str, Enum):
     DIFFUSERS_SDXL = "diffusers_sdxl"
     DIFFUSERS_SDXL_INPAINT = "diffusers_sdxl_inpaint"
     DIFFUSERS_OTHER = "diffusers_other"
+    CLOUD = "cloud"  # ModelScope API-Inference or a local server speaking the same API
 
 
 class ModelInfo(BaseModel):
@@ -42,6 +43,7 @@ class ModelInfo(BaseModel):
             ModelType.DIFFUSERS_SDXL,
             ModelType.DIFFUSERS_SD_INPAINT,
             ModelType.DIFFUSERS_SDXL_INPAINT,
+            ModelType.CLOUD,
         ] or self.name in [
             INSTRUCT_PIX2PIX_NAME,
             KANDINSKY22_NAME,
@@ -306,6 +308,12 @@ class InpaintRequest(BaseModel):
     )
 
     prompt: str = Field("", description="Prompt for diffusion models.")
+    modelscope_token: Optional[str] = Field(
+        None, description="ModelScope access token for cloud models (overrides --modelscope-token)"
+    )
+    local_api_base: Optional[str] = Field(
+        None, description="Base URL of a local server for local/* models (overrides --local-api-base)"
+    )
     negative_prompt: str = Field(
         "", description="Negative prompt for diffusion models."
     )

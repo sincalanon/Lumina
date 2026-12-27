@@ -37,6 +37,7 @@ import {
   MODEL_TYPE_DIFFUSERS_SD_INPAINT,
   MODEL_TYPE_INPAINT,
   MODEL_TYPE_OTHER,
+  MODEL_TYPE_CLOUD,
 } from "@/lib/const"
 import useHotKey from "@/hooks/useHotkey"
 import {
@@ -368,6 +369,7 @@ export function SettingsDialog() {
               <TabsTrigger value={MODEL_TYPE_OTHER}>
                 Other Diffusion
               </TabsTrigger>
+              <TabsTrigger value={MODEL_TYPE_CLOUD}>云端/本地</TabsTrigger>
             </TabsList>
             <ScrollArea className="h-[240px] w-full mt-2 outline-none border rounded-lg">
               <TabsContent value={MODEL_TYPE_INPAINT}>
@@ -387,6 +389,9 @@ export function SettingsDialog() {
               </TabsContent>
               <TabsContent value={MODEL_TYPE_OTHER}>
                 {renderModelList([MODEL_TYPE_OTHER])}
+              </TabsContent>
+              <TabsContent value={MODEL_TYPE_CLOUD}>
+                {renderModelList([MODEL_TYPE_CLOUD])}
               </TabsContent>
             </ScrollArea>
           </Tabs>

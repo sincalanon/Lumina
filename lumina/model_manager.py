@@ -60,6 +60,11 @@ class ModelManager:
             "brushnet_method": self.brushnet_method,
         }
 
+        if model_info.model_type == ModelType.CLOUD:
+            from lumina.model.modelscope_cloud import ModelScopeCloudModel
+
+            return ModelScopeCloudModel(device, **kwargs)
+
         if model_info.support_controlnet and self.enable_controlnet:
             return ControlNet(device, **kwargs)
 

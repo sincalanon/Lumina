@@ -57,6 +57,7 @@ jobs:
           & "$dst\python.exe" -m pip cache purge
           Copy-Item packaging\windows\lumina.bat build\win\
           Copy-Item packaging\windows\lumina.ico build\win\
+          Copy-Item -Recurse local_server build\win\local_server
           Copy-Item LICENSE build\win\
           Copy-Item README.md build\win\
 

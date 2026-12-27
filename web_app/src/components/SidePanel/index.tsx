@@ -7,7 +7,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "../ui/button"
 import useHotKey from "@/hooks/useHotkey"
 import { RowContainer } from "./LabelTitle"
-import { CV2, LDM, MODEL_TYPE_INPAINT } from "@/lib/const"
+import { CV2, LDM, MODEL_TYPE_CLOUD, MODEL_TYPE_INPAINT } from "@/lib/const"
+import CloudOptions from "./CloudOptions"
 import LDMOptions from "./LDMOptions"
 import DiffusionOptions from "./DiffusionOptions"
 import CV2Options from "./CV2Options"
@@ -38,6 +39,9 @@ const SidePanel = () => {
     }
     if (settings.model.name === CV2) {
       return <CV2Options />
+    }
+    if (settings.model.model_type === MODEL_TYPE_CLOUD) {
+      return <CloudOptions />
     }
     return <DiffusionOptions />
   }

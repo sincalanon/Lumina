@@ -1,3 +1,4 @@
+import os
 import webbrowser
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -143,7 +144,19 @@ def start(
     gfpgan_device: Device = Option(Device.cpu),
     enable_restoreformer: bool = Option(False),
     restoreformer_device: Device = Option(Device.cpu),
+    modelscope_token: Optional[str] = Option(
+        None,
+        help="ModelScope (魔搭) access token for modelscope/* cloud models. Also read from MODELSCOPE_TOKEN.",
+    ),
+    local_api_base: Optional[str] = Option(
+        None,
+        help="Base URL of the local inference server for local/* models (default http://127.0.0.1:8190/). Also read from LUMINA_LOCAL_API_BASE.",
+    ),
 ):
+    if modelscope_token:
+        os.environ["MODELSCOPE_TOKEN"] = modelscope_token
+    if local_api_base:
+        os.environ["LUMINA_LOCAL_API_BASE"] = local_api_base
     dump_environment_info()
     device = check_device(device)
     remove_bg_device = check_device(remove_bg_device)

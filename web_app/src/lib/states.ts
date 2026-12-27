@@ -25,6 +25,7 @@ import {
   DEFAULT_NEGATIVE_PROMPT,
   MAX_BRUSH_SIZE,
   MODEL_TYPE_INPAINT,
+  MODEL_TYPE_CLOUD,
   PAINT_BY_EXAMPLE,
 } from "./const"
 import {
@@ -111,6 +112,10 @@ export type Settings = {
 
   // AdjustMask
   adjustMaskKernelSize: number
+
+  // Cloud (ModelScope) / local server models
+  modelscopeToken: string
+  localApiBase: string
 }
 
 type InteractiveSegState = {
@@ -340,6 +345,8 @@ const defaultValues: AppState = {
     cv2Radius: 5,
     cv2Flag: CV2Flag.INPAINT_NS,
     prompt: "",
+    modelscopeToken: "",
+    localApiBase: "http://127.0.0.1:8190/",
     negativePrompt: DEFAULT_NEGATIVE_PROMPT,
     seed: 42,
     seedFixed: false,
@@ -664,7 +671,8 @@ export const useStore = createWithEqualityFn<AppState & AppAction>()(
       },
 
       isSD: (): boolean => {
-        return get().settings.model.model_type !== MODEL_TYPE_INPAINT
+        const t = get().settings.model.model_type
+        return t !== MODEL_TYPE_INPAINT && t !== MODEL_TYPE_CLOUD
       },
 
       // undo/redo

@@ -57,6 +57,8 @@ export default async function inpaint(
       hd_strategy_crop_margin: 128,
       hd_trategy_resize_imit: 2048,
       prompt: settings.prompt,
+      modelscope_token: settings.modelscopeToken || null,
+      local_api_base: settings.localApiBase || null,
       negative_prompt: settings.negativePrompt,
       use_croper: settings.showCropper,
       croper_x: croperRect.x,

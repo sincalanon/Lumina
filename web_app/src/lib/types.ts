@@ -45,6 +45,7 @@ export interface ModelInfo {
     | "diffusers_sd_inpaint"
     | "diffusers_sdxl_inpaint"
     | "diffusers_other"
+    | "cloud"
   support_strength: boolean
   support_outpainting: boolean
   support_controlnet: boolean

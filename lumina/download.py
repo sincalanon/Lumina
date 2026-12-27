@@ -311,4 +311,14 @@ def scan_models() -> List[ModelInfo]:
     available_models.extend(scan_single_file_diffusion_models(model_dir))
     available_models.extend(scan_diffusers_models())
     available_models.extend(scan_converted_diffusers_models(model_dir))
+    available_models.extend(scan_cloud_models())
     return available_models
+
+
+def scan_cloud_models() -> List[ModelInfo]:
+    from lumina.model.modelscope_cloud import all_cloud_models
+
+    return [
+        ModelInfo(name=name, path=model_id, model_type=ModelType.CLOUD)
+        for name, model_id in all_cloud_models().items()
+    ]
