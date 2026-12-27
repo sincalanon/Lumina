@@ -56,6 +56,7 @@ jobs:
           & "$dst\python.exe" -m pip install --no-warn-script-location --no-deps .
           & "$dst\python.exe" -m pip cache purge
           Copy-Item packaging\windows\lumina.bat build\win\
+          Copy-Item packaging\windows\lumina.ico build\win\
           Copy-Item LICENSE build\win\
           Copy-Item README.md build\win\
 

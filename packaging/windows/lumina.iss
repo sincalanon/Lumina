@@ -20,6 +20,8 @@ LZMANumBlockThreads=4
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 WizardStyle=modern
+SetupIconFile=lumina.ico
+UninstallDisplayIcon={app}\lumina.ico
 UninstallDisplayName=Lumina
 
 [Languages]
@@ -35,9 +37,9 @@ Source: "..\..\build\win\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdi
 Name: "{app}\models"
 
 [Icons]
-Name: "{group}\Lumina"; Filename: "{app}\lumina.bat"; WorkingDir: "{app}"
+Name: "{group}\Lumina"; Filename: "{app}\lumina.bat"; WorkingDir: "{app}"; IconFilename: "{app}\lumina.ico"
 Name: "{group}\Uninstall Lumina"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\Lumina"; Filename: "{app}\lumina.bat"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{autodesktop}\Lumina"; Filename: "{app}\lumina.bat"; WorkingDir: "{app}"; IconFilename: "{app}\lumina.ico"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\lumina.bat"; Description: "Launch Lumina"; Flags: postinstall nowait skipifsilent shellexec

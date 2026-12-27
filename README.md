@@ -1,4 +1,8 @@
-# Lumina
+<p align="center">
+  <img src="assets/brand/lumina-wordmark-horizontal.png" alt="Lumina" width="420" />
+</p>
+
+<h1 align="center">Lumina</h1>
 
 开源的 AI 图像修复 / 去除 / 扩图工具（基于 [Sanster/IOPaint](https://github.com/Sanster/IOPaint)，Apache-2.0）。
 
@@ -46,6 +50,17 @@ python main.py start --model=lama --device=cpu --port=8080
 ## 构建与发布
 
 推送 `v*` 标签（或在 Actions 中手动运行 `Lumina-release`）会自动构建 Windows 安装包与 Python wheel，并发布到 Release。见 `.github/workflows/release.yml` 和 `packaging/windows/`。
+
+## 品牌素材
+
+Logo 与图标位于 [`assets/brand/`](assets/brand)：主符号、App 圆角图标、单色版、深色模式图标、横版与竖版字标。网页图标（`web_app/public/`）与安装包图标（`packaging/windows/lumina.ico`）均由 App 图标生成。
+
+<p>
+  <img src="assets/brand/lumina-app-icon.png" alt="App 图标" width="96" />
+  <img src="assets/brand/lumina-symbol.webp" alt="主符号" width="96" />
+  <img src="assets/brand/lumina-icon-dark.webp" alt="深色模式图标" width="96" />
+  <img src="assets/brand/lumina-mono.webp" alt="单色版" width="96" />
+</p>
 
 ## 许可与致谢
 
