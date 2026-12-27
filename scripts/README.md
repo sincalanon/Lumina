@@ -1,3 +1,3 @@
-# IOPaint Windows 1-Click Installer
+# Windows scripts
 
-https://www.iopaint.com/install/windows_1click_installer
+See the main README: https://github.com/sincalanon/Lumina

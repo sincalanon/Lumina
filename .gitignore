@@ -4,9 +4,9 @@ examples/
 .idea/
 .vscode/
 build
-!iopaint/app/build
+!lumina/app/build
 dist/
-IOPaint.egg-info/
+Lumina.egg-info/
 venv/
 tmp/
-iopaint/web_app/
+lumina/web_app/
