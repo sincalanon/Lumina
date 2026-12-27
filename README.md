@@ -1,3 +1,21 @@
+# xiutu（修图）
+
+本仓库是 [Sanster/IOPaint](https://github.com/Sanster/IOPaint) 的完整复刻（保留全部源码与提交历史，Apache-2.0 许可证不变），并新增 Windows 一键安装包的自动构建。
+
+## Windows 安装包
+
+- 在 [Releases](https://github.com/sincalanon/xiutu/releases) 下载 `xiutu-<版本>-win-x64-cpu-setup.exe`，双击安装（无需管理员权限，默认装到 `%LOCALAPPDATA%\Programs\xiutu`）。
+- 安装包内置 Python 3.10 + PyTorch（CPU 版）+ 已编译的前端，装好后从开始菜单或桌面的 **xiutu** 启动，浏览器会自动打开 http://localhost:8080 。
+- 默认模型 LaMa，首次启动会自动下载模型到安装目录下的 `models` 文件夹。
+- 其他参数可直接追加，例如 `xiutu.bat --model=mat`；有 NVIDIA 显卡并自行换装 CUDA 版 PyTorch 后可用 `--device=cuda`。
+- 国内下载 Hugging Face 模型慢时，可编辑 `xiutu.bat`，去掉 `HF_ENDPOINT` 那一行前面的 `rem`。
+
+## 构建
+
+推送 `v*` 标签（或手动运行 Actions 中的 `xiutu-release`）即会构建 Windows 安装包和 Python wheel，并发布到 Release。脚本见 `.github/workflows/xiutu-release.yml` 与 `packaging/windows/`。
+
+---
+
 <h1 align="center">IOPaint</h1>
 <p align="center">A free and open-source inpainting & outpainting tool powered by SOTA AI model.</p>
 
